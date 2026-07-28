@@ -1,0 +1,136 @@
+@use '../../styles/variables' as *;
+
+.wrapper {
+  max-width: 600px;
+  margin: 0 auto;
+}
+
+.backLink {
+  display: inline-flex;
+  align-items: center;
+  color: var(--text-secondary);
+  font-size: 14px;
+  margin-bottom: 16px;
+  transition: color $transition;
+
+  &:hover {
+    color: var(--accent);
+  }
+}
+
+.card {
+  background: var(--bg-card);
+  border-radius: $radius;
+  padding: 40px 32px 32px;
+  transition: background 0.3s ease;
+}
+
+.avatarSection {
+  text-align: center;
+  margin-bottom: 32px;
+}
+
+.avatar {
+  width: 100px;
+  height: 100px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--accent);
+  margin-bottom: 16px;
+}
+
+.name {
+  font-size: 22px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 4px;
+}
+
+.titleLabel {
+  font-size: 14px;
+  color: var(--text-secondary);
+}
+
+.tabs {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-bottom: 28px;
+  border-bottom: 1px solid var(--border);
+  padding-bottom: 0;
+}
+
+.tab {
+  padding: 8px 4px 12px;
+  font-size: 14px;
+  font-weight: 500;
+  color: var(--text-secondary);
+  background: none;
+  border: none;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  transition: all $transition;
+
+  &:hover {
+    color: var(--text-primary);
+  }
+}
+
+.tabActive {
+  color: var(--accent);
+  border-bottom-color: var(--accent);
+}
+
+.fieldList {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 2px;
+}
+
+.fieldLabel {
+  font-size: 12px;
+  color: var(--text-secondary);
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-weight: 500;
+}
+
+.fieldValue {
+  font-size: 16px;
+  color: var(--text-primary);
+  font-weight: 400;
+}
+
+.mapWrapper {
+  margin-top: 16px;
+  border-radius: $radius;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.mapIframe {
+  width: 100%;
+  height: 250px;
+  border: none;
+  display: block;
+}
+
+.loading {
+  text-align: center;
+  padding: 64px 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.error {
+  text-align: center;
+  padding: 64px 0;
+  font-size: 16px;
+  color: #e74c3c;
+}

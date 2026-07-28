@@ -1,0 +1,72 @@
+@use '../../styles/variables' as *;
+
+.card {
+  background: var(--bg-card);
+  border-radius: $radius;
+  padding: 0;
+  overflow: hidden;
+  transition: background 0.3s ease;
+}
+
+.headerRow {
+  display: grid;
+  grid-template-columns: 50px 40px 1fr 1fr 80px 100px 60px 100px;
+  align-items: center;
+  padding: 12px 16px;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  font-size: 13px;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  gap: 8px;
+
+  @media (max-width: 768px) {
+    grid-template-columns: 30px 36px 1fr;
+    padding: 10px 12px;
+    font-size: 11px;
+  }
+}
+
+.body {
+  display: flex;
+  flex-direction: column;
+}
+
+.hideMobile {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.loading {
+  text-align: center;
+  padding: 64px 0;
+  font-size: 16px;
+  color: var(--text-secondary);
+}
+
+.error {
+  text-align: center;
+  padding: 64px 0;
+  font-size: 16px;
+  color: #e74c3c;
+}
+
+.notFound {
+  text-align: center;
+  padding: 80px 24px;
+}
+
+.notFoundTitle {
+  font-size: 20px;
+  font-weight: 700;
+  color: var(--text-primary);
+  margin-bottom: 8px;
+}
+
+.notFoundSubtitle {
+  font-size: 14px;
+  color: var(--text-secondary);
+  opacity: 0.6;
+}

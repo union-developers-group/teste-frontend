@@ -1,0 +1,50 @@
+@use '../../styles/variables' as *;
+
+.header {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 32px 24px 0;
+
+  .headerContent {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
+
+  .logo {
+    font-size: 28px;
+    font-weight: 700;
+    color: var(--text-primary);
+    letter-spacing: -0.5px;
+  }
+}
+
+.toggleBtn {
+  position: fixed;
+  top: 20px;
+  right: 20px;
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  border: 1px solid var(--border-light);
+  background: var(--bg-card);
+  color: var(--text-primary);
+  font-size: 18px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all $transition;
+  z-index: 200;
+
+  &:hover {
+    border-color: var(--accent);
+  }
+}
+
+.main {
+  max-width: $max-width;
+  margin: 0 auto;
+  padding: 0 24px 32px;
+  min-height: calc(100vh - 100px);
+}

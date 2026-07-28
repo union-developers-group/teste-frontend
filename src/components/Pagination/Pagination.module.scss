@@ -1,0 +1,77 @@
+@use '../../styles/variables' as *;
+
+.pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  margin-top: 24px;
+  flex-wrap: wrap;
+}
+
+.arrow {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 16px;
+  font-weight: 700;
+  transition: all $transition;
+  background: transparent;
+
+  &:hover:not(:disabled) {
+    background: var(--accent);
+    color: white;
+  }
+
+  &:disabled {
+    opacity: 0.3;
+    cursor: not-allowed;
+    border-color: var(--accent);
+  }
+}
+
+.pageBtn {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 36px;
+  height: 36px;
+  border-radius: 50%;
+  border: 1px solid var(--accent);
+  color: var(--accent);
+  font-size: 14px;
+  font-weight: 500;
+  transition: all $transition;
+  background: transparent;
+
+  &:hover {
+    background: rgba(129, 26, 192, 0.12);
+  }
+}
+
+.active {
+  background: var(--accent);
+  color: white;
+  border-color: var(--accent);
+
+  &:hover {
+    background: var(--accent-hover);
+  }
+}
+
+.hideMobile {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
+
+.pageInfo {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin-left: 8px;
+}

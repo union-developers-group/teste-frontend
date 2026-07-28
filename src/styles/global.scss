@@ -1,0 +1,58 @@
+@use 'variables' as *;
+
+:root,
+[data-theme='dark'] {
+  --bg-body: #171717;
+  --bg-card: #171717;
+  --accent: #811ac0;
+  --accent-hover: #9b2ee0;
+  --text-primary: #f1f1f1;
+  --text-secondary: #a0a0a0;
+  --border: #333;
+  --border-light: #444;
+  --hover-row: rgba(129, 26, 192, 0.08);
+}
+
+[data-theme='light'] {
+  --bg-body: #f0f0f0;
+  --bg-card: #ffffff;
+  --accent: #811ac0;
+  --accent-hover: #9b2ee0;
+  --text-primary: #1a1a1a;
+  --text-secondary: #666;
+  --border: #ddd;
+  --border-light: #ccc;
+  --hover-row: rgba(129, 26, 192, 0.06);
+}
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: $font;
+  background: var(--bg-body);
+  color: var(--text-primary);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  transition: background 0.3s ease, color 0.3s ease;
+}
+
+a {
+  text-decoration: none;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+  background: none;
+  font-family: inherit;
+}
+
+input {
+  font-family: inherit;
+  outline: none;
+}
