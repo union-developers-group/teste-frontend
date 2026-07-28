@@ -1,0 +1,7 @@
+@use '../../styles/variables' as *;
+
+.content {
+  background: var(--bg-card);
+  border-radius: $radius;
+  padding: 32px 24px;
+}

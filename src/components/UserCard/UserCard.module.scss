@@ -1,0 +1,49 @@
+@use '../../styles/variables' as *;
+
+.row {
+  display: grid;
+  grid-template-columns: 50px 40px 1fr 1fr 80px 100px 60px 100px;
+  align-items: center;
+  padding: 10px 16px;
+  color: var(--text-primary);
+  font-size: 14px;
+  cursor: pointer;
+  transition: background $transition;
+  border-radius: $radius-sm;
+  gap: 8px;
+
+  &:hover {
+    background: var(--hover-row);
+  }
+
+  @media (max-width: 768px) {
+    grid-template-columns: 30px 36px 1fr;
+    padding: 10px 12px;
+    font-size: 13px;
+  }
+}
+
+.avatarThumb {
+  width: 32px;
+  height: 32px;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.viewLink {
+  color: var(--accent);
+  font-weight: 500;
+  font-size: 13px;
+  transition: color $transition;
+
+  &:hover {
+    color: var(--accent-hover);
+    text-decoration: underline;
+  }
+}
+
+.hideMobile {
+  @media (max-width: 768px) {
+    display: none;
+  }
+}
