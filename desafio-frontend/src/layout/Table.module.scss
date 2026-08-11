@@ -1,0 +1,26 @@
+.table{
+    position: absolute;
+    border-collapse: collapse;
+    width: 1376px;
+    height: 104px;
+    left: 32px;
+    top: 323px;
+    color: #E6E6E6;
+    font-family: 'Roboto', sans-serif;  
+}
+
+.tableHeader{
+    background: #811ac0;
+    height: 48px;
+    border: none;
+    color: #E6E6E6;
+    font-family: 'Roboto', sans-serif;   
+}
+
+td, th {
+    text-align: left;
+    padding: 8px;
+    
+}
+
+

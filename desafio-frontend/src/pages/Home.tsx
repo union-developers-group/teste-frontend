@@ -1,6 +1,7 @@
 import Container from '../layout/Container';
 import styles from './Home.module.scss';
 import Search from '../layout/Search';
+import Table from '../layout/Table';
 
 function Home() {
     return (
@@ -10,7 +11,10 @@ function Home() {
       </div>       
       <div className={styles.searchContainer}>
         <Search />
-      </div>        
+      </div>     
+      <div className={styles.tableContainer}>
+        <Table />
+      </div>     
     </Container>
     );
 }
