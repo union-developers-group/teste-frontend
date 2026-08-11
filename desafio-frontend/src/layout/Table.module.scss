@@ -18,9 +18,21 @@
 }
 
 td, th {
-    text-align: left;
+    text-align: center;
     padding: 8px;
     
+}
+
+.linkProfile{
+    color: #811ac0;        
+    text-decoration: none;   
+    display: flex;
+    flex-direction: row;    
+    justify-content: center;    
+}
+
+.linkProfile:hover{    
+    text-decoration: underline;
 }
 
 

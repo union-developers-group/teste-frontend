@@ -1,8 +1,25 @@
 import styles from './Table.module.scss';
+import { Link } from 'react-router-dom';
 
-function Table() {
-    return (
+ // Definindo a interface para o tipo de usuário
+ interface PropsUser {
+    id: string;
+    firstName: string;
+    lastName: string;
+    title: string;
+    date: string;
+    age: number;
+ }
+
+ interface TableProps {
+  users: PropsUser[];
+}
+
+function Table({ users }: TableProps) { 
+
+  return (    
       <table className={styles.table}>
+      <thead>
         <tr className={styles.tableHeader}>
           <th>ID</th>
           <th>First Name</th>
@@ -12,17 +29,21 @@ function Table() {
           <th>Age</th>
           <th>Actions</th>
         </tr>
-        <tr>
-          <td>1</td>
-          <td>Jhon</td>
-          <td>James</td>
-          <td>Manager</td>
-          <td>11/02/2023</td>
-          <td>30</td>
-          <td><a>ViewProfile</a></td>
+      </thead> 
+      <tbody> 
+       {users.map((user) => ( 
+        <tr key={user.id}>
+          <td>{user.id}</td>
+          <td>{user.firstName}</td>
+          <td>{user.lastName}</td>
+          <td>{user.title}</td>
+          <td>{user.date}</td>
+          <td>{user.age}</td>
+          <Link className={styles.linkProfile} to="/profiledetails/1"><td>ViewProfile</td></Link>
         </tr>
+        ))}
+      </tbody>  
       </table>
-    );
-}
-
+      );
+    }
 export default Table
