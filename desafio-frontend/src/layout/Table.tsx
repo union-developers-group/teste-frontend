@@ -16,9 +16,8 @@ import { Link } from 'react-router-dom';
 }
 
 function Table({ users }: TableProps) { 
-
   return (    
-      <table className={styles.table}>
+    <table className={styles.table}>
       <thead>
         <tr className={styles.tableHeader}>
           <th>ID</th>
@@ -31,19 +30,23 @@ function Table({ users }: TableProps) {
         </tr>
       </thead> 
       <tbody> 
-       {users.map((user) => ( 
-        <tr key={user.id}>
-          <td>{user.id}</td>
-          <td>{user.firstName}</td>
-          <td>{user.lastName}</td>
-          <td>{user.title}</td>
-          <td>{user.date}</td>
-          <td>{user.age}</td>
-          <Link className={styles.linkProfile} to="/profiledetails/1"><td>ViewProfile</td></Link>
-        </tr>
+        {users.map((user) => ( 
+          <tr key={user.id}>
+            <td>{user.id}</td>
+            <td>{user.firstName}</td>
+            <td>{user.lastName}</td>
+            <td>{user.title}</td>
+            <td>{user.date}</td>
+            <td>{user.age}</td>           
+            <td>
+              <Link className={styles.linkProfile} to={`/profiledetails/${user.id}`}>
+                View Profile
+              </Link>
+            </td>
+          </tr>
         ))}
       </tbody>  
-      </table>
-      );
-    }
+    </table>
+  );
+}
 export default Table

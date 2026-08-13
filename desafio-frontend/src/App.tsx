@@ -5,13 +5,11 @@ import ProfileDetails from './pages/ProfileDetails.tsx'
 
 function App() {
    return (
-    <Router>              
-      
+    <Router>     
         <Routes>        
         <Route path="/" element={<Home />} /> 
         <Route path="/profiledetails/:id" element={<ProfileDetails />} />        
-        </Routes>
-         
+        </Routes>         
     </Router>
   )
 }

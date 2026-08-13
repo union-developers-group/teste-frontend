@@ -2,7 +2,7 @@ import Container from '../layout/Container';
 import styles from './Home.module.scss';
 import Search from '../layout/Search';
 import Table from '../layout/Table';
-import { useState, useEffect } from "react"
+import { useQuery } from '@tanstack/react-query';
 import axios from 'axios';
 
 // Definindo a interface para o tipo de usuário retornado pela API do randomuser.me
@@ -34,35 +34,36 @@ interface User {
     age: number;
  }
 
+ async function fetchUsers(): Promise<User[]> {
+  try {
+    const response = await axios.get<ApiResponse>('');
+        
+    console.log("Dados recebidos da API:", response.data);
+       
+    // Executa o map com segurança
+    return response.data.results.map((apiUser) => ({
+      id: apiUser.login?.uuid || '',
+      firstName: apiUser.name?.first || '',
+      lastName: apiUser.name?.last || '',
+      title: apiUser.name?.title || '',
+      date: apiUser.dob?.date ? new Date(apiUser.dob.date).toLocaleDateString('pt-BR') : '', 
+      age: apiUser.dob?.age || 0
+    }));
+    
+  } catch (error) {
+    console.error("Erro crítico dentro de fetchUsers:", error);
+    throw error; 
+  }
+}
+
 function Home() {
-
-  // Definindo o estado para armazenar os usuários
-  const [users, setUsers] = useState<User[]>([]);  
-
-  useEffect(() => {
-    // Função assíncrona para buscar os usuários da API
-     async function fetchUsers(){
-      try{
-          //buscando informações da API
-          const response = await axios.get<ApiResponse>('https://randomuser.me/api/?results=8&nat=us');
-          
-          const formattedUsers: User[] = response.data.results.map((apiUser) => ({
-            id: apiUser.login.uuid,
-            firstName: apiUser.name.first,
-            lastName: apiUser.name.last,
-            title: apiUser.name.title,
-            date: new Date(apiUser.dob.date).toLocaleDateString('pt-BR'), 
-            age: apiUser.dob.age
-        }));
-          setUsers(formattedUsers);
-      } catch (error) {
-          console.error('Erro ao buscar usuários:', error);
-      }
-     } 
-       fetchUsers();
-    }, []);     
-
-    return (
+  
+  const { data: users = []} = useQuery<User[]>({
+    queryKey: ['usersList'],
+    queryFn: fetchUsers,
+  });  
+  
+  return (
     <Container>
       <div className={styles.titleContainer}>
         <h1 className={styles.title}>Find People</h1>  
@@ -71,7 +72,11 @@ function Home() {
         <Search />
       </div>     
       <div className={styles.tableContainer}>
-        {users.length > 0 && <Table users={users} />}
+        {users.length > 0 ? (<Table users={users} />) 
+        : (<>
+          <h1 className={styles.noUsers}>Nenhum usuário encontrado</h1>           
+          <h2 className={styles.subtitle}>Tente novamente utilizando outro termo</h2>
+        </>)}
       </div>     
     </Container>
     );
