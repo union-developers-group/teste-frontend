@@ -3,7 +3,7 @@
     width: 247px;
     height: 63px;
     left: 597px;
-    top: 88px;
+    top: 80px;
     font-family: 'Poppins', sans-serif;
     font-style: normal;
     font-weight: 700;
@@ -24,13 +24,13 @@
 .searchContainer{
    position: absolute;
    width: 1440px;
-   height: 1024px;      
+   height: 1020px;      
 }
 
 .tableContainer{
     position: absolute;
     width: 1440px;
-    height: 1024px;    
+    height: 1020px;    
 }
 
 .noUsers{    
@@ -53,4 +53,10 @@
     color: #C4C4C4;    
     position: relative;
     top: 501px; 
+}
+
+.paginationContainer{
+    position: absolute;
+    top: 605px;
+    
 }

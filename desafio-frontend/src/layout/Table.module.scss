@@ -6,20 +6,21 @@
     left: 32px;
     top: 323px;
     color: #E6E6E6;
-    font-family: 'Roboto', sans-serif;  
+    font-family: 'Roboto', sans-serif;    
 }
 
 .tableHeader{
     background: #811ac0;
-    height: 48px;
+    margin: 0 auto;    
     border: none;
     color: #E6E6E6;
-    font-family: 'Roboto', sans-serif;   
+    font-family: 'Roboto', sans-serif;  
+    height: 10px; 
 }
 
 td, th {
     text-align: center;
-    padding: 8px;
+    padding: 18px;
     
 }
 
@@ -34,5 +35,4 @@ td, th {
 .linkProfile:hover{    
     text-decoration: underline;
 }
-
 

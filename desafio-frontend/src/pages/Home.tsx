@@ -2,8 +2,10 @@ import Container from '../layout/Container';
 import styles from './Home.module.scss';
 import Search from '../layout/Search';
 import Table from '../layout/Table';
-import { useQuery } from '@tanstack/react-query';
+import { useQuery, keepPreviousData  } from '@tanstack/react-query';
 import axios from 'axios';
+import { useState } from 'react';
+import Pagination from '../layout/Pagination';
 
 // Definindo a interface para o tipo de usuário retornado pela API do randomuser.me
 interface ApiUser {
@@ -22,6 +24,12 @@ interface ApiUser {
 // Definindo a interface para o tipo de resposta da API
 interface ApiResponse {
   results: ApiUser[];
+  info: {
+    page: number;
+    results: number;
+    seed: string;
+    version: string;
+  };
 }
 
 // Definindo a interface para o tipo de usuário
@@ -34,9 +42,11 @@ interface User {
     age: number;
  }
 
- async function fetchUsers(): Promise<User[]> {
+ async function fetchUsers(page: number): Promise<User[]> {
   try {
-    const response = await axios.get<ApiResponse>('');
+   const response = await axios.get<ApiResponse>(
+      `https://randomuser.me/api/?results=4&nat=us&page=${page}`
+    );
         
     console.log("Dados recebidos da API:", response.data);
        
@@ -56,11 +66,14 @@ interface User {
   }
 }
 
-function Home() {
-  
-  const { data: users = []} = useQuery<User[]>({
-    queryKey: ['usersList'],
-    queryFn: fetchUsers,
+function Home() { 
+  const [page, setPage] = useState(1);
+
+  const { data: users = [], isPlaceholderData, isFetching} = useQuery<User[]>({
+    queryKey: ['usersList', page],
+    queryFn: () => fetchUsers(page),
+    placeholderData: keepPreviousData,
+
   });  
   
   return (
@@ -77,7 +90,20 @@ function Home() {
           <h1 className={styles.noUsers}>Nenhum usuário encontrado</h1>           
           <h2 className={styles.subtitle}>Tente novamente utilizando outro termo</h2>
         </>)}
-      </div>     
+      </div> 
+      <Pagination
+          currentPage={page}
+          totalPages={5}
+          onPageChange={(newPage) => {
+            if (!isPlaceholderData) {
+              setPage(newPage);
+            }
+          }}
+        />
+
+        {isFetching && (
+          <span>Carregando...</span>
+        )}
     </Container>
     );
 }

@@ -29,7 +29,7 @@ function Table({ users }: TableProps) {
           <th>Actions</th>
         </tr>
       </thead> 
-      <tbody> 
+      <tbody className={styles.tableBody}> 
         {users.map((user) => ( 
           <tr key={user.id}>
             <td>{user.id}</td>
