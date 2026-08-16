@@ -4,8 +4,9 @@ import Search from '../layout/Search';
 import Table from '../layout/Table';
 import { useQuery, keepPreviousData  } from '@tanstack/react-query';
 import axios from 'axios';
-import { useState } from 'react';
+import { useState, useDeferredValue } from 'react';
 import Pagination from '../layout/Pagination';
+import { useMemo } from 'react';
 
 // Definindo a interface para o tipo de usuário retornado pela API do randomuser.me
 interface ApiUser {
@@ -42,51 +43,68 @@ interface User {
     age: number;
  }
 
- async function fetchUsers(page: number): Promise<User[]> {
+ async function fetchUsers(page: number, searchQuery?: string): Promise<User[]> {
   try {
-   const response = await axios.get<ApiResponse>(
-      `https://randomuser.me/api/?results=4&nat=us&page=${page}`
+    const response = await axios.get<ApiResponse>(
+      `https://randomuser.me/api/?results=10&nat=us&page=${page}&search=${searchQuery || ''}`
     );
         
-    console.log("Dados recebidos da API:", response.data);
-       
-    // Executa o map com segurança
-    return response.data.results.map((apiUser) => ({
-      id: apiUser.login?.uuid || '',
+    return (response.data.results || []).map((apiUser, index) => ({
+      id: apiUser.login?.uuid || `user-${index}`,
       firstName: apiUser.name?.first || '',
       lastName: apiUser.name?.last || '',
       title: apiUser.name?.title || '',
       date: apiUser.dob?.date ? new Date(apiUser.dob.date).toLocaleDateString('pt-BR') : '', 
       age: apiUser.dob?.age || 0
     }));
-    
   } catch (error) {
-    console.error("Erro crítico dentro de fetchUsers:", error);
-    throw error; 
+    console.error("Erro na busca de usuários:", error);
+    return []; // Retorna array vazio em vez de estourar erro não tratado
   }
 }
 
 function Home() { 
+  
   const [page, setPage] = useState(1);
+  const [searchQuery, setSearchQuery] = useState('');  
 
-  const { data: users = [], isPlaceholderData, isFetching} = useQuery<User[]>({
-    queryKey: ['usersList', page],
-    queryFn: () => fetchUsers(page),
+  function handleChange(e: React.ChangeEvent<HTMLInputElement>) {
+    setSearchQuery(e.target.value);
+    setPage(1); 
+  } 
+
+  const deferredSearch = useDeferredValue(searchQuery);
+
+  const { data: users = [], isPlaceholderData, isFetching } = useQuery<User[]>({
+    queryKey: ['usersList', page, deferredSearch],
+    queryFn: () => fetchUsers(page, deferredSearch),
     placeholderData: keepPreviousData,
+  });
 
-  });  
+  const filteredUsers = useMemo(() => {
+    const term = deferredSearch.trim().toLowerCase();
+    if (!term) return users;
+
+    return users.filter((user) =>
+      user.firstName.toLowerCase().includes(term) ||
+      user.lastName.toLowerCase().includes(term) ||
+      String(user.age).includes(term)
+    );
+  }, [users, deferredSearch]);
+
+  const isStale = searchQuery !== deferredSearch;
   
   return (
     <Container>
       <div className={styles.titleContainer}>
-        <h1 className={styles.title}>Find People</h1>  
+        <h1 className={styles.title}>Find People</h1>        
       </div>       
       <div className={styles.searchContainer}>
-        <Search />
+         <Search value={searchQuery} onChange={handleChange} />        
       </div>     
-      <div className={styles.tableContainer}>
-        {users.length > 0 ? (<Table users={users} />) 
-        : (<>
+      <div className={styles.tableContainer} style={{ opacity: isStale ? 0.6 : 1 }}>
+        {filteredUsers.length > 0 ? (<Table users={filteredUsers} />) 
+        :  (<>
           <h1 className={styles.noUsers}>Nenhum usuário encontrado</h1>           
           <h2 className={styles.subtitle}>Tente novamente utilizando outro termo</h2>
         </>)}

@@ -29,10 +29,10 @@ function Table({ users }: TableProps) {
           <th>Actions</th>
         </tr>
       </thead> 
-      <tbody className={styles.tableBody}> 
-        {users.map((user) => ( 
-          <tr key={user.id}>
-            <td>{user.id}</td>
+      <tbody className={styles.tableBody}>         
+        {users.map((user, index) => ( 
+          <tr key={user.id ? `${user.id}-${index}` : index}>
+            <td>{user.id || 'N/A'}</td>
             <td>{user.firstName}</td>
             <td>{user.lastName}</td>
             <td>{user.title}</td>
@@ -45,7 +45,7 @@ function Table({ users }: TableProps) {
             </td>
           </tr>
         ))}
-      </tbody>  
+      </tbody>
     </table>
   );
 }

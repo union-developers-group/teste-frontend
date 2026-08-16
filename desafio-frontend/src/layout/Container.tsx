@@ -6,12 +6,14 @@ interface ContainerProps {
     customClass?: string;
 }    
 
-function Container(props: ContainerProps) {
-    return (
-      <div className={`${styles.container} ${props.customClass ? styles[props.customClass] : ''}`}>
-        {props.children}
-      </div>
-    );
+function Container({ children, customClass }: ContainerProps) {
+    const extraClass = customClass ? (styles[customClass] || customClass) : '';
+
+  return (
+    <div className={`${styles.container} ${extraClass}`.trim()}>
+      {children}
+    </div>
+  );
   }
 
 export default Container

@@ -1,5 +1,5 @@
 .search{
-    position: absolute;
+    position: relative;
     width: 672px;
     height: 68px;
     left: 384px;
@@ -7,6 +7,7 @@
     background: #171717;
     border: 1px solid #dddcdc;
     color: #878787;
+    z-index: 10; 
 }
 
 .search::placeholder{

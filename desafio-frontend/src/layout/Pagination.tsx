@@ -12,10 +12,10 @@ function Pagination({
   totalPages,
   onPageChange,
 }: PaginationProps) {
-  const pages = Array.from(
-    { length: totalPages },
-    (_, index) => index + 1
-  );
+  const pages: number[] = [];
+    for (let i = 1; i <= totalPages; i++) {
+      pages.push(i);
+    }
   
   // Funções para lidar com a navegação entre páginas
   const handlePrevious = () => {

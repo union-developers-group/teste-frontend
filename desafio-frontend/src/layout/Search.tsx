@@ -1,8 +1,19 @@
 import styles from './Search.module.scss';
 
-function Search() {
+interface SearchProps {
+  value: string;
+  onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
+}
+
+function Search({ value, onChange }: SearchProps) {   
     return (      
-      <input placeholder="Search people..." className={styles.search} />      
+      <input        
+        type="search"
+        value={value}
+        placeholder="Search people..." 
+        className={styles.search} 
+        onChange={onChange}            
+      />     
     );
 }
 
