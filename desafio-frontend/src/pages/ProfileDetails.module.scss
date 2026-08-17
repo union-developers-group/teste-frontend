@@ -1,0 +1,21 @@
+.buttonBack{
+    position: absolute;    
+    left: 32px;
+    top: 16px;   
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 600;
+    font-size: 15px;
+    line-height: 30px;
+    color: #717171;
+    background-color: transparent;
+    border: none;
+}
+
+.buttonBack:hover{
+    text-decoration: underline;
+    cursor: pointer;
+}
+
+
+
