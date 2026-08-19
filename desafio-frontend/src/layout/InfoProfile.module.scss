@@ -1,0 +1,166 @@
+.containerProfile{
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 0px;
+    gap: 10px;
+    position: absolute;
+    left: 35.07%;
+    right: 68.8%;
+    top: 65.42%;
+    bottom: -0.74%;
+}
+
+.topicName{
+    width: 112px;
+    height: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+    color: #F1F1F1;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.topicLastName{
+    width: 109px;
+    height: 30px;
+    margin-right: -1px;
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+    color: #F1F1F1;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.topicTitle{
+    width: 45px;
+    height: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+    color: #F1F1F1;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.topicDate{
+    width: 49px;
+    height: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+    color: #F1F1F1;
+    flex: none;
+    order: 0;
+    flex-grow: 0; 
+}
+
+.topicAge{
+    width: 41px;
+    height: 30px;
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 20px;
+    line-height: 30px;
+    text-align: center;
+    color: #F1F1F1;
+    flex: none;
+    order: 0;
+    flex-grow: 0;
+}
+
+.subtopicName{
+    width: 50px;
+    height: 19px;
+    margin-left: 2px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: center;
+    color: #717171;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.subtopicLastName{
+    width: 54px;
+    height: 19px;
+    margin-left: 4px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: center;
+    color: #717171;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.subtopicTitle{
+    width: 35px;
+    height: 19px;
+    margin-left: 1px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: center;
+    color: #717171;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.subtopicDate{
+    width: 86px;
+    height: 19px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: center;
+    color: #717171;
+    flex: none;
+    order: 1;
+    flex-grow: 0;
+}
+
+.subtopicAge{
+    width: 18px;
+    height: 19px;
+    font-family: 'Roboto';
+    font-style: normal;
+    font-weight: 400;
+    font-size: 16px;
+    line-height: 19px;
+    text-align: center;
+    color: #717171;
+    flex: none;
+    order: 1;
+    flex-grow: 0; 
+}
