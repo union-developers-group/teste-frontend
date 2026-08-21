@@ -46,7 +46,7 @@ interface User {
  async function fetchUsers(page: number, searchQuery?: string): Promise<User[]> {
   try {
     const response = await axios.get<ApiResponse>(
-      `https://randomuser.me/api/?results=10&nat=us&page=${page}&search=${searchQuery || ''}`
+      `https://randomuser.me/api/?results=10&nat=us&page=${page}&search=${searchQuery || ''}&seed=meuapp123`
     );
         
     return (response.data.results || []).map((apiUser, index) => ({

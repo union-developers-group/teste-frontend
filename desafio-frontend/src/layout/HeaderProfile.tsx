@@ -1,14 +1,27 @@
 import styles from './HeaderProfile.module.scss';
-import img from '../../src/assets/imagem.jpg'
 
-function HeaderProfile() {
+interface HeaderProfile{
+   imageUrl: string;
+   name: string;
+   title: string;
+}
+
+interface HeaderProps{
+   headerprops: HeaderProfile[];
+}
+
+function HeaderProfile({headerprops}: HeaderProps) {
     return (      
        <header className={styles.headerContainer}>
-          <img src={img} alt="img" className={styles.img} />
-          <div className={styles.PersonalInfo}>
-            <h2 className={styles.Name}>Meu Nome</h2>
-            <p className={styles.Profission}>Miss</p>
+         {headerprops.map((header, index) => (
+          <div key={index}>   
+            <img src={header.imageUrl} alt={header.name} className={styles.img} />
+            <div className={styles.PersonalInfo}>
+               <h2 className={styles.Name}>{header.name}</h2>
+               <p className={styles.Profission}>{header.title}</p>
+            </div>
           </div>
+          ))}
        </header>             
     );
 }

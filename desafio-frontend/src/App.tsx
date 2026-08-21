@@ -8,7 +8,7 @@ function App() {
     <Router>     
         <Routes>        
         <Route path="/" element={<Home />} /> 
-        <Route path="/profiledetails" element={<ProfileDetails />} />        
+        <Route path="/profiledetails/:id" element={<ProfileDetails />} />        
         </Routes>         
     </Router>
   )
