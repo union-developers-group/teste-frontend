@@ -14,8 +14,7 @@ function HeaderProfile({headerprops}: HeaderProps) {
     return (      
        <header className={styles.headerContainer}>
          {headerprops.map((header, index) => (
-          <div key={index}>   
-            <img src={header.imageUrl} alt={header.name} className={styles.img} />
+          <div key={index}>                     
             <div className={styles.PersonalInfo}>
                <h2 className={styles.Name}>{header.name}</h2>
                <p className={styles.Profission}>{header.title}</p>
