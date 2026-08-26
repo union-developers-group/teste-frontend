@@ -46,19 +46,10 @@ export const Default: Story = {
     parameters: {
         msw: {
             handlers: [                
-                http.get('https://randomuser.me/api/', ({ request }) => {
-                    
-                const url = new URL(request.url);
-                const id = url.searchParams.get('id');
-
-                let results = mockUsers;
-
-                if (id) {
-                    results = mockUsers.filter((u) => u.login.uuid === id);
-                }
+                http.get('https://randomuser.me/api/', () => {               
                     return HttpResponse.json({
-                        results,
-                        info: { page: 1, results: results.length, seed: 'meuapp123', version: '1.4' }
+                        results: [mockUsers[0]], 
+                        info: { page: 1, results: 1, seed: 'meuapp123', version: '1.4' }
                     });
                 })
             ]
