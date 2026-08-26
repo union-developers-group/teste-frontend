@@ -10,7 +10,7 @@ interface LocationProps{
   location: LocationInfo[];
 }
 
-function LocationInfoProfile({location}: LocationProps){
+function LocationInfoProfile({location = []}: LocationProps){
    return (
      <section className={styles.containerProfile}>
       {location.map((loc, index) => (

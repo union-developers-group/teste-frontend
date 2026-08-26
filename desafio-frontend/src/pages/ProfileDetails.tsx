@@ -130,8 +130,8 @@ function ProfileDetails() {
          name: `${selectedUser.firstName} ${selectedUser.lastName}`,
          title: selectedUser.title,
        }]} />
-       <div className={styles.line}></div>
-       <NavigationMenu updateTopic={handleChange}/> 
+       <div className={styles.line}></div>       
+        <NavigationMenu updateTopic={handleChange}/> 
        {(() => {
          if(pageselected == 0){
             return <InfoProfile information={[{
@@ -153,7 +153,7 @@ function ProfileDetails() {
               password: selectedUser.password
             }]}/>
           }
-       })()}          
+       })()}                    
       </Container>
     );
 }

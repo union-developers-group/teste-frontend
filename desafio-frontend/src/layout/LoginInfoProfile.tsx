@@ -9,7 +9,7 @@ interface LoginProps{
   login: LoginInfo[];
 }
 
-function LoginInfoProfile({login}: LoginProps){
+function LoginInfoProfile({login = []}: LoginProps){
    return (
      <section className={styles.containerProfile}>
       {login.map((log, index) => (

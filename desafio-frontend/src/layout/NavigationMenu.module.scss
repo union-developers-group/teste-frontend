@@ -2,12 +2,8 @@
   display: flex;
   align-items: flex-start;
   gap: 60px;
-
-  position: absolute;
-  left: 50%;
-  transform: translateX(-50%);
-
-  top: calc(88% - 52px / 2 - 224.13px);
+  position: relative;  
+  top: 370px;
 
   input {
     display: none;

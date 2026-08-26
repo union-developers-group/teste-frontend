@@ -12,7 +12,7 @@ interface InfoProps{
   information: InfoProfile[];
 }
 
-function InfoProfile({information}: InfoProps){
+function InfoProfile({information = []}: InfoProps){
    return (
      <section className={styles.containerProfile}>
       {information.map((info, index) => (

@@ -39,11 +39,18 @@
     "eslint-plugin-react-refresh": "^0.5.3",
     "eslint-plugin-storybook": "^10.5.7",
     "globals": "^17.7.0",
+    "msw": "^2.15.0",
+    "msw-storybook-addon": "^3.0.0",
     "playwright": "latest",
     "storybook": "^10.5.7",
     "typescript": "~6.0.2",
     "typescript-eslint": "^8.65.0",
     "vite": "^8.2.0",
     "vitest": "latest"
+  },
+  "msw": {
+    "workerDirectory": [
+      "public"
+    ]
   }
 }
