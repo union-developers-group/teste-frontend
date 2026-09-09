@@ -1,0 +1,61 @@
+.headerContainer{
+    position: absolute;
+    width: 170px;
+    height: 280px;    
+    top: 40px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;    
+}
+
+.img{
+    position: absolute;
+    left: 0%;
+    right: 0%;
+    top: 0%;
+    bottom: 0%;
+    width: 180px; 
+    height: 180px; 
+    border-radius: 50%;
+}
+
+.PersonalInfo{
+    position: absolute;
+    width: 240px;
+    height: 94px;
+    left: 30px;
+    top: 190px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+}
+
+.Name{
+    position: absolute;
+    width: 240px;
+    height: 48px;
+    right: 60px;  
+    bottom: 20px;  
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 700;
+    font-size: 32px;
+    line-height: 48px;    
+    text-align: center;    
+    color: #F1F1F1;
+}
+
+.Profission{
+    position: absolute;
+    width: 54px;
+    height: 36px;
+    left: 32px;
+    top: 34px;
+    font-family: 'Poppins', sans-serif;
+    font-style: normal;
+    font-weight: 500;
+    font-size: 24px;
+    line-height: 36px;
+    text-align: center;
+    color: #717171;
+}

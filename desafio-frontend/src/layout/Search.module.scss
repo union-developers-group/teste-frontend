@@ -1,0 +1,17 @@
+.search{
+    position: relative;
+    width: 672px;
+    height: 68px;
+    left: 384px;
+    top: 191px;
+    background: #171717;
+    border: 1px solid #dddcdc;
+    color: #878787;
+    z-index: 10; 
+}
+
+.search::placeholder{
+    font-family: 'Roboto', sans-serif;
+    font-style: normal;    
+    color: #5E5E5E;
+}

@@ -1,0 +1,35 @@
+// Jest Snapshot v1, https://jestjs.io/docs/snapshot-testing
+
+exports[`HeaderProfile gera um snapshot consistente 1`] = `
+<div>
+  <header
+    class="headerContainer"
+  >
+    <div>
+      <img
+        alt="../assets/imagem.jpg"
+        animate="[object Object]"
+        class="img"
+        initial="[object Object]"
+        src="../assets/imagem.jpg"
+        transition="[object Object]"
+        whilehover="[object Object]"
+      />
+      <div
+        class="PersonalInfo"
+      >
+        <h2
+          class="Name"
+        >
+          Ana Souza
+        </h2>
+        <p
+          class="Profission"
+        >
+          Frontend Developer
+        </p>
+      </div>
+    </div>
+  </header>
+</div>
+`;
